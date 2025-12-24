@@ -1,0 +1,55 @@
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+
+# AI artifacts
+.claude/
+.cursor/
+.aider*
+
+# Python
+venv/
+discord-py-env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Obsidian
+.obsidian/
+
+# Temp and logs
+*.tmp
+*.log
+*.cache
+
+# Playwright
+playwright-report/
+test-results/
+
+# Audio temp files
+*.mp3
+*.wav
+*.m4a

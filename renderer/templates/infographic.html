@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 800px;
+      background: #0a0a0a;
+      color: #e5e5e5;
+      font-family: 'Inter', system-ui, sans-serif;
+      padding: 40px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 36px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #262626;
+    }
+
+    .thumbnail {
+      width: 200px;
+      height: 112px;
+      border-radius: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .header-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .title {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #fafafa;
+      margin-bottom: 12px;
+    }
+
+    .meta {
+      font-size: 12px;
+      color: #525252;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+    }
+
+    .meta-item {
+      display: flex;
+      gap: 4px;
+    }
+
+    .meta-item span {
+      color: #a3a3a3;
+    }
+
+    /* Summary */
+    .summary {
+      margin-bottom: 36px;
+    }
+
+    .label {
+      font-size: 11px;
+      font-weight: 500;
+      color: #525252;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+
+    .summary p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #d4d4d4;
+    }
+
+    /* Headlines */
+    .headlines {
+      margin-bottom: 36px;
+    }
+
+    .headline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .headline-row {
+      display: flex;
+      gap: 32px;
+    }
+
+    .headline {
+      flex: 1;
+    }
+
+    .headline-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fafafa;
+      margin-bottom: 4px;
+    }
+
+    .headline-detail {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #737373;
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid #262626;
+    }
+
+    .brand {
+      font-size: 13px;
+      font-weight: 600;
+      color: #737373;
+      letter-spacing: -0.02em;
+      text-decoration: underline;
+      text-decoration-color: #404040;
+      text-underline-offset: 3px;
+    }
+
+    .brand .domain {
+      color: #a3a3a3;
+    }
+
+    .stats {
+      display: flex;
+      gap: 16px;
+      font-size: 10px;
+      color: #404040;
+    }
+
+    .stats span {
+      color: #525252;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="thumbnail">
+      <img src="{{ thumbnail_url }}" alt="">
+    </div>
+    <div class="header-text">
+      <h1 class="title">{{ title }}</h1>
+      <div class="meta">
+        <div class="meta-item"><span>{{ duration_min }} min</span></div>
+        <div class="meta-item"><span>{{ word_count }}</span> words</div>
+        <div class="meta-item"><span>{{ tone }}</span> tone</div>
+        {% if segment_label != "0-20 min" %}<div class="meta-item">segment <span>{{ segment_label }}</span></div>{% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="summary">
+    <div class="label">Summary</div>
+    <p>{{ summary }}</p>
+  </div>
+
+  <div class="headlines">
+    <div class="label">Headlines</div>
+    <div class="headline-list">
+      {% for point in key_points %}
+      {% if loop.index is odd %}
+      <div class="headline-row">
+      {% endif %}
+        {% set parts = point.split(':', 1) %}
+        <div class="headline">
+          {% if parts|length > 1 %}
+          <div class="headline-title">{{ parts[0] }}</div>
+          <div class="headline-detail">{{ parts[1]|trim }}</div>
+          {% else %}
+          <div class="headline-title">{{ point }}</div>
+          {% endif %}
+        </div>
+      {% if loop.index is even or loop.last %}
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="brand">ytldr<span class="domain">.app</span></div>
+    <div class="stats">
+      <span>{{ processing_time }}s</span> processed
+      <span>{{ speed }}</span>
+      <span>${{ cost }}</span> cost
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+services:
+  ytldr:
+    build: .
+    container_name: ytldr
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
